@@ -1,0 +1,71 @@
+@import "./flex.scss";
+html,
+body {
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.grid {
+  background:
+    top left
+      repeating-linear-gradient(
+        to left,
+        rgba(cyan, 0.2) 0,
+        rgba(cyan, 0.2) 1px,
+        transparent 1px,
+        transparent 1rem
+      ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(cyan, 0.2) 0,
+      rgba(cyan, 0.2) 1px,
+      transparent 1px,
+      transparent 1rem
+    );
+}
+
+.Nav {
+  @extend %flexRow;
+  justify-content: space-between;
+  // max-width: 40rem;
+  background-color: red;
+  margin: 0 auto;
+  &__logo {
+    padding: 0;
+  }
+  &__menu-list {
+    @extend %flexRow;
+    list-style: none;
+    padding: 0;
+    margin: 1rem auto;
+    gap: 0.5rem;
+  }
+  &__menu-item {
+    @extend %flexRow;
+    list-style: none;
+  }
+  &__link {
+    @extend %flexRow;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    text-decoration: none;
+  }
+  &__content {
+    @extend %flexRow;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+}
+
+.Search {
+  @extend %flexRow;
+  gap: 0;
+  &__textfield {
+    @extend %flexRow;
+    gap: 0;
+    outline: 1px solid cyan;
+    box-shadow: inset 0 0 1px rgba(cyan, 0.2);
+  }
+}

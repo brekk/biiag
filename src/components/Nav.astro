@@ -1,27 +1,34 @@
 ---
+import { Image } from 'astro:assets'
+import BIIAG from "@/assets/BUTISITANYGOOD.png"
 import blem from "#/utilities/blem"
 import Search from "@/components/Nav/Search.tsx"
+import {Rss, Home, BookX, LibraryBig } from "@lucide/astro"
 
 const bem = blem("Nav")
 const locations = Object.entries({
-  Home: "/",
-  Comic: "/comic",
-  Codex: "/codex",
-  Blog: "/blog",
+  Home: ["/", Home],
+  Comic: ["/comic", BookX],
+  Codex: ["/codex", LibraryBig],
+  Blog: ["/blog", Rss],
 })
+// 462 / 563 =  0.82060391
+const ratio = 563 / 462
+const logoWidth = 100
 ---
 
 <nav class={bem("")}>
-  <ul class={bem("menu-list")}>
-    {
-      locations.map(([k, v]) => (
+  <Image src={BIIAG} alt="but, is it any good?" width={logoWidth} height={logoWidth * ratio} quality="max" class={bem("logo")} />
+  <div class={bem("content")}>
+    <ul class={bem("menu-list")}>
+      {locations.map(([k, [v, Icon]]) => (
         <li class={bem("menu-item")}>
           <a href={v} class={bem("link")}>
-            {k}
+            <Icon class={bem("link-icon")} size="15" />{k}
           </a>
         </li>
-      ))
-    }
-  </ul>
-  <Search client:load />
+      ))}
+    </ul>
+    <Search client:load />
+  </div>
 </nav>

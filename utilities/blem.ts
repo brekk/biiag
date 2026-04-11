@@ -1,26 +1,30 @@
-export const isEmpty = (x: string) => x === "";
+const notEmpty = (x: string) => x !== ""
 
-export const isNonEmptyArray = (value: unknown): value is unknown[] =>
-  Array.isArray(value) && value.length > 0;
+const isNonEmptyArray = (value: unknown): value is unknown[] =>
+  Array.isArray(value) && value.length > 0
 
-export type BlemInstance = (e: string, m?: string | string[]) => string;
+export type BlemModifier = string | string[]
 
-export const blem = (b: string) => (e: string, m?: string | string[]) => {
-  const base = b;
-  const el = !isEmpty(e) ? `__` + e : ``;
-  if (typeof m === "string") {
-    m = [m];
+export type BlemInstance = (e: string, m?: BlemModifier) => string
+const box = (mods?: BlemModifier) => (typeof mods === "string" ? [mods] : mods)
+
+const unwords = (x: string[]) => x.join(" ")
+const append = (x: string) => (y: string) => x + y
+const appendList =
+  <T>(x: T) =>
+  (lx: T[]) => [x, ...lx]
+const el = append("__")
+const element = (x: string) => (notEmpty(x) ? el(x) : ``)
+
+export const blem =
+  (base: string): BlemInstance =>
+  (el: string, mods?: BlemModifier) => {
+    const b = base + element(el)
+    const joiner = appendList(b)
+    const m = box(mods)
+    return isNonEmptyArray(m)
+      ? unwords(joiner(m.filter(notEmpty).map(append(b + "--"))))
+      : b
   }
-  if (isNonEmptyArray(m)) {
-    const ms = m
-      .filter((z) => !isEmpty(z))
-      .map((n) => {
-        const _n = "--" + n;
-        return base + el + _n;
-      });
-    return [base + el, ...ms].join(" ");
-  }
-  return base + el;
-};
 
-export default blem;
+export default blem

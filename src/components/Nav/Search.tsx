@@ -1,30 +1,36 @@
-"use client";
-import blem from "#/utilities/blem";
-import { useStore } from "@nanostores/react";
-import { search } from "@/stores/search";
-import Debug from "@/components/Debug";
+"use client"
+import TextField from "@/components/TextField.tsx"
+import blem from "#/utilities/blem"
+import { useStore } from "@nanostores/react"
+import { pipe, path } from "ramda"
+import { search } from "@/stores/search"
+import { Search as MagIcon } from "lucide-react"
+import Debug from "@/components/Debug"
+import {
+  type BemProps,
+  bemifyProps,
+  el,
+  eventValue,
+  blemEl,
+} from "#/utilities/react"
 
-const bem = blem("Search");
+const BASE = "Search"
+const bem = blem(BASE)
 
 const Search = () => {
-  const $search = useStore(search);
+  const $search = useStore(search)
+  // const bom: BemProps = bemifyProps(bem)
   return (
     <div className={bem("")}>
-      <label htmlFor="global-search" className={bem("label", "search")}>
-        Search
-      </label>
-      <input
+      <TextField
+        iconHead={<MagIcon className={bem("icon")} />}
         id="global-search"
-        className={bem("input")}
-        type="text"
+        bem={bem}
         defaultValue={$search}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          search.set(e.target.value)
-        }
+        onChange={pipe(eventValue, search.set)}
       />
-      <Debug open {...{ $search }} />
     </div>
-  );
-};
+  )
+}
 
-export default Search;
+export default Search

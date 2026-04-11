@@ -1,7 +1,7 @@
 export type DebugProps<T> = T & {
-  title?: string;
-  open?: boolean;
-};
+  title?: string
+  open?: boolean
+}
 
 export function Debug<T>({ title, open = false, ...props }: DebugProps<T>) {
   return (
@@ -11,6 +11,6 @@ export function Debug<T>({ title, open = false, ...props }: DebugProps<T>) {
         <code>{JSON.stringify(props, null, 2)}</code>
       </pre>
     </details>
-  );
+  )
 }
-export default Debug;
+export default Debug
