@@ -40,6 +40,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react-dom", "virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:19.2.3"],\
           ["@vitest/coverage-v8", "virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:4.1.4"],\
           ["astro", "npm:6.1.5"],\
+          ["astro-font-picker", "virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:0.2.2"],\
           ["blem", "npm:0.0.9"],\
           ["but-is-it-any-good", "workspace:."],\
           ["debounce", "npm:3.0.0"],\
@@ -2819,6 +2820,29 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["astro-font-picker", [\
+      ["npm:0.2.2", {\
+        "packageLocation": "../../.yarn/berry/cache/astro-font-picker-npm-0.2.2-d8bb768658-10c0.zip/node_modules/astro-font-picker/",\
+        "packageDependencies": [\
+          ["astro-font-picker", "npm:0.2.2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:0.2.2", {\
+        "packageLocation": "./.yarn/__virtual__/astro-font-picker-virtual-2ad59d0240/3/.yarn/berry/cache/astro-font-picker-npm-0.2.2-d8bb768658-10c0.zip/node_modules/astro-font-picker/",\
+        "packageDependencies": [\
+          ["@types/astro", null],\
+          ["astro", "npm:6.1.5"],\
+          ["astro-font-picker", "virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:0.2.2"],\
+          ["webfontloader", "npm:1.6.28"]\
+        ],\
+        "packagePeers": [\
+          "@types/astro",\
+          "astro"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["axobject-query", [\
       ["npm:4.1.0", {\
         "packageLocation": "../../.yarn/berry/cache/axobject-query-npm-4.1.0-9703554323-10c0.zip/node_modules/axobject-query/",\
@@ -2915,6 +2939,7 @@ const RAW_RUNTIME_STATE =
           ["@types/react-dom", "virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:19.2.3"],\
           ["@vitest/coverage-v8", "virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:4.1.4"],\
           ["astro", "npm:6.1.5"],\
+          ["astro-font-picker", "virtual:26087bdbc006b7af7012f1cfaca89fe1af4e3d5ad5b99bb6e00e76e8b2ed90b2449c8312b70079c184820ca2b5ff0292a29120c41e01368e951accaf8f188695#npm:0.2.2"],\
           ["blem", "npm:0.0.9"],\
           ["but-is-it-any-good", "workspace:."],\
           ["debounce", "npm:3.0.0"],\
@@ -7446,6 +7471,15 @@ const RAW_RUNTIME_STATE =
         "packageLocation": "../../.yarn/berry/cache/web-streams-polyfill-npm-3.3.3-f24b9f8c34-10c0.zip/node_modules/web-streams-polyfill/",\
         "packageDependencies": [\
           ["web-streams-polyfill", "npm:3.3.3"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["webfontloader", [\
+      ["npm:1.6.28", {\
+        "packageLocation": "../../.yarn/berry/cache/webfontloader-npm-1.6.28-5e6803960c-10c0.zip/node_modules/webfontloader/",\
+        "packageDependencies": [\
+          ["webfontloader", "npm:1.6.28"]\
         ],\
         "linkType": "HARD"\
       }]\

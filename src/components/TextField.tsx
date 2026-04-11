@@ -4,7 +4,8 @@ interface TextFieldProps {
   bem: BlemInstance
   iconHead?: React.ReactNode
   iconTail?: React.ReactNode
-  defaultValue: string
+  value: string
+  defaultValue?: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => string | void
   id: string
 }
@@ -14,6 +15,7 @@ export const TextField = ({
   iconTail,
   onChange,
   defaultValue,
+  value,
   bem,
   id,
 }: TextFieldProps) => (
@@ -21,6 +23,7 @@ export const TextField = ({
     {iconHead}
     <input
       type="text"
+      value={value}
       defaultValue={defaultValue}
       onChange={onChange}
       className={bem("input")}

@@ -18,13 +18,13 @@ const logoWidth = 100
 ---
 
 <nav class={bem("")}>
-  <Image src={BIIAG} alt="but, is it any good?" width={logoWidth} height={logoWidth * ratio} quality="max" class={bem("logo")} />
+  <Image src={BIIAG} alt="but, is it any good?" quality="max" class={bem("logo")} />
   <div class={bem("content")}>
     <ul class={bem("menu-list")}>
       {locations.map(([k, [v, Icon]]) => (
-        <li class={bem("menu-item")}>
-          <a href={v} class={bem("link")}>
-            <Icon class={bem("link-icon")} size="15" />{k}
+<li class={bem("menu-item", v == "/" ? "active" : "inactive")}>
+          <a href={v} class={bem("link")}>{k}
+            <Icon class={bem("link-icon")} size="32" />
           </a>
         </li>
       ))}

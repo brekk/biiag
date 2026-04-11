@@ -19,6 +19,7 @@
     "@lucide/astro": "1.8.0",
     "@nanostores/react": "1.1.0",
     "astro": "^6.1.5",
+    "astro-font-picker": "^0.2.2",
     "blem": "0.0.9",
     "debounce": "3.0.0",
     "debug": "4.4.3",

@@ -4,7 +4,7 @@ import blem from "#/utilities/blem"
 import { useStore } from "@nanostores/react"
 import { pipe, path } from "ramda"
 import { search } from "@/stores/search"
-import { Search as MagIcon } from "lucide-react"
+import { Search as MagIcon, X as Kill } from "lucide-react"
 import Debug from "@/components/Debug"
 import {
   type BemProps,
@@ -13,20 +13,29 @@ import {
   eventValue,
   blemEl,
 } from "#/utilities/react"
+import { exact, icon } from "@/components/Icons"
 
 const BASE = "Search"
 const bem = blem(BASE)
 
 const Search = () => {
   const $search = useStore(search)
-  // const bom: BemProps = bemifyProps(bem)
+  const onClick = () => search.set("")
   return (
     <div className={bem("")}>
       <TextField
-        iconHead={<MagIcon className={bem("icon")} />}
+        iconHead={icon(MagIcon, { className: bem("icon", "search") })}
+        iconTail={
+          $search
+            ? icon(Kill, {
+                className: bem("icon", "kill"),
+                onClick,
+              })
+            : null
+        }
         id="global-search"
         bem={bem}
-        defaultValue={$search}
+        value={$search}
         onChange={pipe(eventValue, search.set)}
       />
     </div>

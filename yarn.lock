@@ -2213,6 +2213,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"astro-font-picker@npm:^0.2.2":
+  version: 0.2.2
+  resolution: "astro-font-picker@npm:0.2.2"
+  dependencies:
+    webfontloader: "npm:^1.6.28"
+  peerDependencies:
+    astro: ">4.0.0"
+  checksum: 10c0/fb1215d4e57924c7f386c1a7fd0e0a840784fd733d0e2f68c07ca46d52a0541253ee90e07cf502600a214e89af8a738cc3b9f87b8eaeea324b0f8c3000aa2af6
+  languageName: node
+  linkType: hard
+
 "astro@npm:^6.1.5":
   version: 6.1.5
   resolution: "astro@npm:6.1.5"
@@ -2368,6 +2379,7 @@ __metadata:
     "@types/react-dom": "npm:19.2.3"
     "@vitest/coverage-v8": "npm:4.1.4"
     astro: "npm:^6.1.5"
+    astro-font-picker: "npm:^0.2.2"
     blem: "npm:0.0.9"
     debounce: "npm:3.0.0"
     debug: "npm:4.4.3"
@@ -6468,6 +6480,13 @@ __metadata:
   version: 3.3.3
   resolution: "web-streams-polyfill@npm:3.3.3"
   checksum: 10c0/64e855c47f6c8330b5436147db1c75cb7e7474d924166800e8e2aab5eb6c76aac4981a84261dd2982b3e754490900b99791c80ae1407a9fa0dcff74f82ea3a7f
+  languageName: node
+  linkType: hard
+
+"webfontloader@npm:^1.6.28":
+  version: 1.6.28
+  resolution: "webfontloader@npm:1.6.28"
+  checksum: 10c0/ed2db7ed8bf7b2c932d59e717875fe05c2b6c1dde06133c67e6878cf21d80f52d01b76b790533a0d346a3a90e03d951eeb8aab70d818b96b81fd6629d3af25c8
   languageName: node
   linkType: hard
 

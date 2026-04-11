@@ -1,14 +1,17 @@
-@import "./flex.scss";
+@use "flex";
+@use "color" as color;
+
 html,
 body {
   font-size: 16px;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Cal Sans", sans-serif;
 }
 
 .grid {
-  background:
+  background-image:
     top left
       repeating-linear-gradient(
         to left,
@@ -28,44 +31,128 @@ body {
 
 .Nav {
   @extend %flexRow;
+  align-items: flex-end;
   justify-content: space-between;
   // max-width: 40rem;
-  background-color: red;
-  margin: 0 auto;
+  width: 100%;
+  z-index: 30;
+  height: max(22vh, 24rem);
+  // padding: 1rem 1rem 0;
+  font-family: "Climate Crisis", sans-serif;
+  font-size: 2rem;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color.$bg 0 1rem,
+    color.$highlight 1rem 2rem
+  );
   &__logo {
-    padding: 0;
+    max-width: 16rem;
+    height: auto;
+    filter: invert(100%);
+    // position: absolute;
+    left: 0;
+    margin: 1rem;
+    // order: 2;
   }
   &__menu-list {
     @extend %flexRow;
     list-style: none;
     padding: 0;
-    margin: 1rem auto;
+    margin: 0;
     gap: 0.5rem;
+  }
+  &__link-icon {
+    position: absolute;
+    transition:
+      transform 0.3s ease-out,
+      opacity 0.3s ease-out,
+      top 0.3s ease-out;
   }
   &__menu-item {
     @extend %flexRow;
+    position: relative;
     list-style: none;
+    &::before {
+      content: "";
+      background-color: transparent;
+      transition:
+        background 0.3s ease-out,
+        transform 0.3s ease-out;
+      border-radius: 100%;
+      width: 4rem;
+      height: 4rem;
+      position: absolute;
+      transform: scale(0.01);
+    }
+    &--inactive {
+      .Nav__link-icon {
+        z-index: 25;
+        transform: scale(0.01);
+        opacity: 0.2;
+      }
+    }
+    &--active,
+    &:hover {
+      .Nav__link-icon {
+        z-index: 29;
+        transform: scale(1) translateY(-3.75rem);
+        opacity: 1;
+      }
+      &::before {
+        transform: scale(1) translateY(-3.75rem);
+        background-color: magenta;
+      }
+    }
   }
   &__link {
-    @extend %flexRow;
+    @extend %flexCol;
     gap: 0.25rem;
     padding: 0.5rem;
     text-decoration: none;
   }
   &__content {
-    @extend %flexRow;
+    @extend %flexCol;
     gap: 0.5rem;
-    padding: 1rem;
+    padding: 0 1rem 1rem;
+    background-color: color.$fg;
+    z-index: 28;
+    // border-radius: 1rem;
   }
 }
 
 .Search {
   @extend %flexRow;
   gap: 0;
+  border-radius: 0.25rem;
+  box-shadow: inset 0 0 1px color.$border;
+  overflow: hidden;
+  background-color: transparent;
+  transition:
+    box-shadow 0.3s ease-out,
+    background 0.3s ease-out;
   &__textfield {
     @extend %flexRow;
     gap: 0;
-    outline: 1px solid cyan;
-    box-shadow: inset 0 0 1px rgba(cyan, 0.2);
+    padding: 0 0.25rem;
+    // outline: 1px solid cyan;
+  }
+
+  &__input {
+    background-color: transparent;
+    outline: none;
+    box-shadow: none;
+    border: none;
+    padding: 0.25rem;
+    transition: background 0.3s ease-out;
+    &:focus {
+      background-color: color.$fg;
+    }
+  }
+  &:where(:has(.Search__input:focus)) {
+    background-color: color.$fg;
+    box-shadow:
+      inset 0 0 1px color.$highlight,
+      0 0 1px color.$highlight,
+      0 0 5px color.$highlight;
   }
 }
