@@ -21,13 +21,17 @@ const logoWidth = 100
   <Image src={BIIAG} alt="but, is it any good?" quality="max" class={bem("logo")} />
   <div class={bem("content")}>
     <ul class={bem("menu-list")}>
-      {locations.map(([k, [v, Icon]]) => (
-<li class={bem("menu-item", v == "/" ? "active" : "inactive")}>
-          <a href={v} class={bem("link")}>{k}
-            <Icon class={bem("link-icon")} size="32" />
+      {locations.map(([k, [v, Icon]]) => {
+      const active = v == "/" ? "active" : "inactive"
+return (
+<li class={bem("menu-item", active)}>
+        <a href={v} class={bem("link", active)}>
+          <span className={bem("link-text")}>{k}</span>
+          <Icon class={bem("link-icon")} size="32" />
           </a>
         </li>
-      ))}
+)})
+      }
     </ul>
     <Search client:load />
   </div>
