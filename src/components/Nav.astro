@@ -1,0 +1,27 @@
+---
+import blem from "#/utilities/blem"
+import Search from "@/components/Nav/Search.tsx"
+
+const bem = blem("Nav")
+const locations = Object.entries({
+  Home: "/",
+  Comic: "/comic",
+  Codex: "/codex",
+  Blog: "/blog",
+})
+---
+
+<nav class={bem("")}>
+  <ul class={bem("menu-list")}>
+    {
+      locations.map(([k, v]) => (
+        <li class={bem("menu-item")}>
+          <a href={v} class={bem("link")}>
+            {k}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <Search client:load />
+</nav>
