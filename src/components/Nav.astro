@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
-import BIIAG from "@/assets/BUTISITANYGOOD.png"
+import BIIAG from "@/assets/BUTISITANYGOOD-white.png"
+import NEBULA from "@/assets/nebula-small.png"
 import blem from "#/utilities/blem"
 import Search from "@/components/Nav/Search.tsx"
 import {Rss, Home, BookX, LibraryBig } from "@lucide/astro"
@@ -19,7 +20,7 @@ const logoWidth = 100
 
 <nav class={bem("")}>
   <Image src={BIIAG} alt="but, is it any good?" quality="max" class={bem("logo")} />
-  <div class={bem("content")}>
+  <div class={bem("menu")}>
     <ul class={bem("menu-list")}>
       {locations.map(([k, [v, Icon]]) => {
       const active = v == "/" ? "active" : "inactive"
@@ -35,4 +36,5 @@ return (
     </ul>
     <Search client:load />
   </div>
+   <Image className={bem("background")} src={NEBULA} alt="Carina Nebula" layout="constrained" /> 
 </nav>
